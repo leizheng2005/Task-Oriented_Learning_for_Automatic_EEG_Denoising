@@ -42,7 +42,7 @@ EEG信号通过分解方法（如ICA，PCA等）分解成不同的成分。筛�
 
 EEG信号通过分解方法分解成不同成分，由筛选器进行筛选并重构得到降噪后信号。
 
-<img src="figures/pipeline.pdf" alt="Pipeline" style="zoom:150%;" />
+<img src="figures/pipeline.png" alt="Pipeline" style="zoom:150%;" />
 
 ## 3.实现
 
@@ -105,7 +105,7 @@ e.消融实验：表格5（随机筛选无法提升效果）
 
 > 可以发现我们的框架在不同框架上优于baseline及传统方法。回答了问题A，E，能在不同范式下工作，且不同分解方法都可适用。
 
-<img src="figures/Table_None_Cho2017_Xiang_Data_Nakanishi2015.pdf" alt="Table_None_Cho2017_Xiang_Data_Nakanishi2015" style="zoom:150%;" />
+<img src="figures/Table_None_Cho2017_Xiang_Data_Nakanishi2015.png" alt="Table_None_Cho2017_Xiang_Data_Nakanishi2015" style="zoom:150%;" />
 
 ---
 
@@ -113,7 +113,7 @@ e.消融实验：表格5（随机筛选无法提升效果）
 
 > 可以发现我们的框架是算法无关的，即可以适配不同的主干网络。回答了问题E，算法无关。
 
-<img src="figures/Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet.pdf" alt="Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet" style="zoom:150%;" />
+<img src="figures/Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet.png" alt="Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet" style="zoom:150%;" />
 
 ---
 
@@ -121,7 +121,7 @@ e.消融实验：表格5（随机筛选无法提升效果）
 
 > 可以发现我们的框架在分类指标上可以有效去噪。回答了问题B，C，E，能在不同噪声下工作，且比其他降噪方法保留了更多的任务相关信息，效果更好。
 
-<img src="figures/Table_Cho2017_EOG_and_EMG.pdf" alt="Table_Cho2017_EOG_and_EMG" style="zoom:150%;" />
+<img src="figures/Table_Cho2017_EOG_and_EMG.png" alt="Table_Cho2017_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
@@ -129,7 +129,7 @@ e.消融实验：表格5（随机筛选无法提升效果）
 
 > 在自收集的数据集上依旧符合预期。回答了问题B，C，E，同表格3结论。
 
-<img src="figures/Table_Xiang_Data_EOG_and_EMG.pdf" alt="Table_Xiang_Data_EOG_and_EMG" style="zoom:150%;" />
+<img src="figures/Table_Xiang_Data_EOG_and_EMG.png" alt="Table_Xiang_Data_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
@@ -137,7 +137,7 @@ e.消融实验：表格5（随机筛选无法提升效果）
 
 > 我们的筛选是有效筛选，并不是数据增强带来的提升。
 
-<img src="figures/Table_SSVEP_Random.pdf" alt="Table_SSVEP_Random" style="zoom:150%;" />
+<img src="figures/Table_SSVEP_Random.png" alt="Table_SSVEP_Random" style="zoom:150%;" />
 
 
 ## 5.结论

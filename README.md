@@ -40,7 +40,7 @@ The second step implements an iterative collaborative optimization between selec
 
 Following training, raw EEG signals are denoised via three sequential steps. First, operator g(·) decomposes each raw EEG signal into a group of components. The selector then predicts the noise probability of each component. Finally, components are combined based on the corresponding predicted probability to reconstruct the denoised EEG signal for downstream applications.
 
-<img src="figures/pipeline.pdf" alt="Pipeline" style="zoom:150%;" />
+<img src="figures/pipeline.png" alt="Pipeline" style="zoom:150%;" />
 
 
 ## 3.Implement
@@ -106,7 +106,7 @@ e. Ablation study: Table 5 (random selection fails to improve performance)
 
 > Our framework outperforms both baselines and traditional methods across different paradigms (MI and SSEVP). This answers Questions A and E: it works across paradigms and is applicable with different decomposition methods.
 
-<img src="figures/Table_None_Cho2017_Xiang_Data_Nakanishi2015.pdf" alt="Table_None_Cho2017_Xiang_Data_Nakanishi2015" style="zoom:150%;" />
+<img src="figures/Table_None_Cho2017_Xiang_Data_Nakanishi2015.png" alt="Table_None_Cho2017_Xiang_Data_Nakanishi2015" style="zoom:150%;" />
 
 ---
 
@@ -114,7 +114,7 @@ e. Ablation study: Table 5 (random selection fails to improve performance)
 
 > The results show that framework is algorithm-agnostic, as it can adapt to different backbone networks. This answers Question E.
 
-<img src="figures/Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet.pdf" alt="Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet" style="zoom:150%;" />
+<img src="figures/Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet.png" alt="Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet" style="zoom:150%;" />
 
 ---
 
@@ -122,7 +122,7 @@ e. Ablation study: Table 5 (random selection fails to improve performance)
 
 > Our framework effectively denoises in terms of classification metrics. This answers Questions B, C, and E: it works under different noise conditions, preserves more task-related information than other denoising methods, and achieves better performance.
 
-<img src="figures/Table_Cho2017_EOG_and_EMG.pdf" alt="Table_Cho2017_EOG_and_EMG" style="zoom:150%;" />
+<img src="figures/Table_Cho2017_EOG_and_EMG.png" alt="Table_Cho2017_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
@@ -130,7 +130,7 @@ e. Ablation study: Table 5 (random selection fails to improve performance)
 
 > On the self-collected dataset, the results are consistent with expectations. This answers Questions B, C, and E, consistent with the conclusions of Table 3.
 
-<img src="figures/Table_Xiang_Data_EOG_and_EMG.pdf" alt="Table_Xiang_Data_EOG_and_EMG" style="zoom:150%;" />
+<img src="figures/Table_Xiang_Data_EOG_and_EMG.png" alt="Table_Xiang_Data_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
@@ -138,7 +138,7 @@ e. Ablation study: Table 5 (random selection fails to improve performance)
 
 > The results show that the improvement is due to effective selection by our framework, not simply data augmentation.
 
-<img src="figures/Table_SSVEP_Random.pdf" alt="Table_SSVEP_Random" style="zoom:150%;" />
+<img src="figures/Table_SSVEP_Random.png" alt="Table_SSVEP_Random" style="zoom:150%;" />
 
 
 ## 5.Conclusion

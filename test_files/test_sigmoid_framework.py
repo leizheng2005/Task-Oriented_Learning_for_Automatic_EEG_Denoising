@@ -1,0 +1,54 @@
+from base_files.base_dataloader import load_data
+from base_files.base_models import EEGNet_model, sigmoid_selector
+from base_files.base_classes import Component_selection_sigmoid, eval_model_sigmoid
+from base_files.base_utils import print_results
+def test_sigmoid_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompose_method=None, baseline_name=None):
+
+    ACC = [[],[],[],[],[]]
+    PRECISION = [[],[],[],[],[]]
+    RECALL = [[],[],[],[],[]]
+    F1 = [[],[],[],[],[]]
+    MSE = [[], [], [], [], []]
+    SNR = [[], [], [], [], []]
+    retain_prob = [[],[],[],[],[]]
+
+    for fold in [1,2,3,4,5]:
+        for subject in range(1,52+1):
+            output_dir = f'models/{dataset_name}_{decompose_method}_sigmoid_{baseline_name}/fold_{fold}/sub_{subject}/'
+            print(f'loading fold {fold} subject {subject}')
+            # selection and classifier
+            f_selection = sigmoid_selector(feat_dim=240)
+            f_classifier = EEGNet_model(nb_classes=2, Chans=64, Samples=480, output_activation='softmax')
+            X_train, X_val, X_test, X_components_train, X_components_val, X_components_test, y_train, y_val, y_test, X_train_clean, X_val_clean, X_test_clean = load_data(dataset_name, decompose_method, subject, fold)
+            model = Component_selection_sigmoid(f_selection, f_classifier)
+            model((X_val, X_components_val))
+            model.load_weights(output_dir + f'epoch={epochs}.h5')
+            results = eval_model_sigmoid(model, X_test, X_components_test, y_test, X_test_clean)
+
+            ACC[fold-1].append(results["acc_recons"])
+            PRECISION[fold - 1].append(results['precision'])
+            RECALL[fold - 1].append(results['recall'])
+            F1[fold - 1].append(results['f1'])
+            MSE[fold - 1].append(results['mse'])
+            SNR[fold - 1].append(results['snr'])
+            retain_prob[fold-1].append(results['retain_prob'])
+
+    print('==Results-framework=========')
+    print(f'datasets: ', dataset_name)
+    print(f'{dataset_name}_{decompose_method}_sigmoid_{baseline_name}_{baseline_epochs}+{epochs}')
+    print("metrics: ACC")
+    print_results(ACC, multiple_100=True)
+    print("metrics: Precision")
+    print_results(PRECISION, multiple_100=True)
+    print("metrics: Recall")
+    print_results(RECALL, multiple_100=True)
+    print("metrics: F1")
+    print_results(F1, multiple_100=True)
+    print("metrics: MSE")
+    print_results(MSE, multiple_100=False)
+    print("metrics: SNR")
+    print_results(SNR, multiple_100=False)
+    print("metrics: retrain_prob")
+    print_results(retain_prob, multiple_100=False)
+
+
