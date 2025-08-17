@@ -2,7 +2,7 @@
 
 Author: Tian-Yu Xiang†, Zheng Lei†, Xiao-Hu Zhou\*, Hong-Yun Ou, Zeng-Guang Hou\*,
 
-Author Affiliation: Institute of Automation, Chinese Academy of Sciences
+Affiliation: Institute of Automation, Chinese Academy of Sciences
 
 E-mail：xiangtianyu2021@ia.ac.cn; xiaohu.zhou@ia.ac.cn; zengguang.hou@ia.ac.cn.
 
