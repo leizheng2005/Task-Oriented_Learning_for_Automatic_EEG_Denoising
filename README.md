@@ -1,6 +1,6 @@
-# Title
+# Task-Oriented Learning for Automatic EEG Denoising
 
-Author: Tian-Yu Xiang†, Zheng Lei†, Xiao-Hu Zhou\*, Hong-Yun Ou, Zeng-Guang Hou\*,
+Author: Tian-Yu Xiang†, Zheng Lei†, Xiao-Hu Zhou\*, Mei-Jiang Gui, Xiao-Liang Xie, Shi-Qi Liu, Hong-Yun Ou, Xin-Zheng Huang, Xin-Yi Fu, Zeng-Guang Hou\*
 
 Affiliation: Institute of Automation, Chinese Academy of Sciences
 
@@ -8,11 +8,11 @@ E-mail：xiangtianyu2021@ia.ac.cn; xiaohu.zhou@ia.ac.cn; zengguang.hou@ia.ac.cn.
 
 > †  Equally contribution: Tian-Yu Xiang, Zheng Lei. * Corresponding author: Xiao-Hu Zhou, Zeng-Guang Hou.
 >
-> arXiv submission: August 2025
->
-> Journal submission: August 2025
->
-> [[Github](link)]  [[arXiv](link)] [[paper](link)] [[中文版](README-CN.md)] 
+> arXiv submission: 2025.09.18
+> 
+> Published by IEEE TIM: 2026.03.04
+> 
+> [[doi](https://doi.org/10.1109/TIM.2026.3667226)] [[github](https://github.com/leizheng2005/Task-Oriented_Learning_for_Automatic_EEG_Denoising)] [[arXiv](https://arxiv.org/abs/2509.14665)] [[paper](link)]] 
 
 ---
 README Structure:
@@ -20,27 +20,72 @@ README Structure:
 > [[Abstract](##1.Abstract)] [[Method](##2.Method)] [[Implement](##3.Implement)] [[Results](##4.Results)] [[Conclusion](##5.Conclusion)] [[Citation](##6.Citation)]
 ## 1.Abstract
 
-Current electroencephalography (EEG) denoising methods often rely on manual intervention or clean reference signals, which limit practical deployment. This study introduces a hybrid signal-processing and deep-learning–based framework for automatic EEG denoising guided by task-related information. The signal processing step involves a classical signal-processing algorithm for decomposing EEG recordings into components. The learning-based part involves a selector and a downstream proxy model. The selector predicts retention probabilities for each component, and a denoised signal is reconstructed as a probability-weighted combination. The proxy-task model processes the reconstructed signal, and its performance supervises the selector. The selector and proxy-task model are optimized collaboratively, requiring only task-related labels and no clean EEG references. Experiments on three datasets indicate applicability across paradigms (Results) and noise types (Results). Further analyses show the framework is algorithm-agnostic, accommodating diverse decomposition techniques and network backbones for the selector and proxy-task model. The resulting approach offers a practical EEG denoising solution with potential impact on neuroscience research and EEG-based interaction systems.
+Electroencephalography (EEG) denoising methods
+typically depend on manual intervention or clean reference
+signals. This work introduces a task-oriented learning framework
+for automatic EEG denoising with only task labels without clean
+reference signals. EEG recordings are first decomposed into
+components based on blind source separation (BSS) techniques.
+A learning-based selector then assigns a retention probability
+to each component, and the denoised signal is reconstructed
+as a probability-weighted combination. A downstream proxy task model evaluates the reconstructed signal, with its task loss
+supervising the selector in a collaborative optimization scheme
+that relies solely on task labels, eliminating the need for clean
+EEG references. Experiments on three datasets, covering two
+paradigms and multiple noise conditions, demonstrate average gains of 2.59% in task accuracy and 0.80 dB in signal-to-noise ratio under standard signal-quality metrics. Further
+analyses demonstrate that the task-oriented learning framework
+is algorithm-agnostic, as it accommodates diverse decomposition
+techniques and network backbones for both the selector and the
+proxy model. These results indicate the proposed framework can
+denoise EEG using only task labels, supporting its potential utility
+in neuroscience research and EEG-based interaction systems.
 
 ## 2.Method
 
-The method consists of three Steps: Pre-training, Collaborated training, and Denoising.
-
 > For details, please refer to the Method section of the paper.
+
+The proposed task-oriented learning framework for automatic EEG denoising is model-agnostic (Fig.1) and can
+be realized with different BSS decomposition algorithms &
+network architectures.
+
+<img src="figures/pipeline.png" alt="Pipeline" style="display: block; margin: 0 auto;">
+
+The optimization procedure is presented in Algorithm 1,
+which consists of two stages: pre-training and collaborative
+optimization.
+
+<img src="figures/Algorithm1.png" alt="Algorithm1" style="display: block; margin: 0 auto;">
+
 
 **Step 1：Pre-training**
 
-During pre-training, the feature extractor p is initialized via supervised learning to establish a robust shared representation for both the selector and proxy-task model. This process lets the selector only need to learn to discriminate features related to the task, without requiring the learning of the representation.
+During pre-training, the feature extractor q is
+initialized via supervised learning to establish a robust shared
+representation for both the selector and proxy-task model. This
+process lets the selector focus on the discriminative features
+related to the task.
 
 **Step 2：Collaborated training**
 
-The second step implements an iterative collaborative optimization between selector and proxy-task model. In each iteration, the selector is optimized under the supervision of proxy-task performance, thereby selecting components that enhance downstream task accuracy. Subsequently, the proxy-task model is refined by minimizing the classification loss computed on the reconstructed EEG signals and their corresponding labels. This collaborative optimization scheme guides the selector toward retaining task-relevant components and discarding noise, thereby achieving EEG denoising.
+The second stage performs collaborative optimization between the selector and the proxy-task model. The selector is
+updated under proxy-task supervision to favor components that
+improve downstream task accuracy. The proxy-task model is
+then refined by minimizing the classification loss computed
+on the reconstructed EEG signals. This collaborative scheme
+guides the selector to retain task-relevant components while
+suppressing noise, achieving EEG denoising.
 
 **Step 3：Denoising**
 
-Following training, raw EEG signals are denoised via three sequential steps. First, operator g(·) decomposes each raw EEG signal into a group of components. The selector then predicts the noise probability of each component. Finally, components are combined based on the corresponding predicted probability to reconstruct the denoised EEG signal for downstream applications.
+Following training, raw EEG signals are denoised in two
+stages (Fig. 1, right). Stage 1 (Decomposition): the operator
+g(·) decomposes each raw EEG signal \( X ) into a set of components \( \{C_i\} \). Stage 2 (Reconstruction): the selector predicts
+the retention probability of each component, and the denoised
+EEG signal \( X \) is reconstructed as a probability-weighted
+combination of the components for downstream applications.
+The detailed process can be found in Algorithm 2.
 
-<img src="figures/pipeline.png" alt="Pipeline" style="zoom:150%;" />
+<img src="figures/Algorithm2.png" alt="Algorithm2" style="display: block; margin: 0 auto;">
 
 
 ## 3.Implement
@@ -49,7 +94,7 @@ A simple implementation consists of three steps: Environment Setup, Pre-training
 
 > For details, please refer to the code section. 
 > 
-> The Cho2017 dataset with added EOG noise was implemented.
+> The motor imagery dataset with added EOG noise was implemented.
 
 **Step 1：Create conda environment**
 
@@ -74,82 +119,141 @@ python main_framework.py
 
 > For details, please refer to the Experiments section of the paper. This README only presents the tables, where the best performing methods are highlighted in **bold**.
 
-The experiments are designed to answer the following questions:
+The experiments are designed for the following questions:
 
-A.Does the framework work for different paradigms?
+- Does the framework work for different paradigms?
 
-B.Does the framework work for different noises?
+- Does the framework work for different noise?
 
-C.Does the framework retain task-related information during the denoising process?
+- Does the framework achieve a competitive performance with the previous EEG denoising algorithms?
 
-D.Does the framework achieve a competitive performance with the previous EEG denoising algorithms?
-
-E.Is the framework algorithm-agnostic?
+- Does the framework retain task-related information during the denoising process?
 
 ---
 
-We evaluate classification metrics and signal quality evaluation across three datasets and two paradigms, under different noise, backbone networks, and decomposition methods. The experiments are divided into five parts: paradigm, noise, backbone network, decomposition method, and ablation study.
+Comparison of EEG signals before denoising (Baseline) and after applying the proposed task-oriented learning framework with different decompositions
+(Ours-ICA/PCA/SVD).
 
-a. Different paradigms: Table 1 (Motor Imagery and SSVEP paradigms)
+<img src="figures/figure2.png" alt="figure2" style="display: block; margin: 0 auto;">
 
-b. Different noise: Tables 1, 3, 4 (no noise, with EOG noise, with EMG noise)
-
-c. Different decomposition methods: Tables 1–5 (ICA / PCA / SVD)
-
-d. Different backbone networks: Tables 1, 2 (EEGNet, EEGNeX, EEGTCNet, DeepConvNet)
-
-e. Ablation study: Table 5 (random selection fails to improve performance)
 
 ---
 
-**Table 1**: Experiments on the Cho2017, Xiang-Data, and Nakanishi2015 datasets without added noise, using different decomposition methods.
+To provide a comprehensive evaluation of the proposed framework, experiments are conducted from multiple perspectives, including paradigm generalization, noise robustness, decomposition strategies, backbone architectures, and signal quality levels. Furthermore, ablation studies are performed to investigate the contribution of each component.
 
-> Our framework outperforms both baselines and traditional methods across different paradigms (MI and SSEVP). This answers Questions A and E: it works across paradigms and is applicable with different decomposition methods.
+- Different paradigms: Table 2,3,4,6 (Motor Imagery，Motor execution，and SSVEP paradigms)
 
-<img src="figures/Table_None_Cho2017_Xiang_Data_Nakanishi2015.png" alt="Table_None_Cho2017_Xiang_Data_Nakanishi2015" style="zoom:150%;" />
+- Different noise: Table 2,3,4,6 (no noise, with EOG noise, with EMG noise)
 
----
+- Different methods: Table 2,3,4 (ICA,PCA,SVD,1D-ResCNN,DuoCL,EEGDNet,EEGANet,STFNet,IC-U-Net and Ours-ICA/PCA/SVD)
 
-**Table 2**: Experiments on the Nakanishi2015 dataset without added noise, using different decomposition methods and different backbone networks.
+- Different decomposition methods: Table 2,3,4,5,6,7,9,10 and Figure 3 (ICA / PCA / SVD)
 
-> The results show that framework is algorithm-agnostic, as it can adapt to different backbone networks. This answers Question E.
+- Different backbone networks: Table 2,9 (EEGNet, EEGNeX, EEGTCNet, DeepConvNet)
 
-<img src="figures/Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet.png" alt="Table_Nakanishi2015_EEGNeX_EEGTCNet_DeepConvNet" style="zoom:150%;" />
+- Different SNR: Figure 3 ( 11 noise levels)
 
----
+- Ablation study: Table 5,6,7
 
-**Table 3**: Experiments on the Cho2017 dataset with added EOG and EMG noise.
-
-> Our framework effectively denoises in terms of classification metrics. This answers Questions B, C, and E: it works under different noise conditions, preserves more task-related information than other denoising methods, and achieves better performance.
-
-<img src="figures/Table_Cho2017_EOG_and_EMG.png" alt="Table_Cho2017_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
-**Table 4**: Experiments on the Xiang-Data dataset with added EOG and EMG noise.
+**Table 2**: Experimental results for denoising inherent instrumental and environmental noise.
 
-> On the self-collected dataset, the results are consistent with expectations. This answers Questions B, C, and E, consistent with the conclusions of Table 3.
+<img src="figures/table2.png" alt="Table2" style="display: block; margin: 0 auto;">
 
-<img src="figures/Table_Xiang_Data_EOG_and_EMG.png" alt="Table_Xiang_Data_EOG_and_EMG" style="zoom:150%;" />
 
 ---
 
-**Table 5**: Ablation study on the Nakanishi2015 dataset using random selection.
+**Table 3**: Experimental results for denoising EOG noise.
 
-> The results show that the improvement is due to effective selection by our framework, not simply data augmentation.
+<img src="figures/table3.png" alt="Table3" style="display: block; margin: 0 auto;">
 
-<img src="figures/Table_SSVEP_Random.png" alt="Table_SSVEP_Random" style="zoom:150%;" />
+
+---
+
+**Table 4**: Experimental results for denoising EMG noise.
+
+<img src="figures/table4.png" alt="Table4" style="display: block; margin: 0 auto;">
+
+
+---
+
+**Table 5**: Ablation study on the SSVEP dataset using random selection.
+
+<img src="figures/table5.png" alt="Table5" style="display: block; margin: 0 auto;">
+
+---
+
+**Table 6**: Ablation study on collaborative optimization with stabilization techniques.
+
+<img src="figures/table6.png" alt="Table6" style="display: block; margin: 0 auto;">
+
+
+---
+
+**Table 7**: Ablation of the shared feature extractor for the classifier and selector.
+
+<img src="figures/table7.png" alt="Table7" style="display: block; margin: 0 auto;">
+
+---
+
+**Table 8**: Sensitivity analysis of the number of decomposition components.
+
+<img src="figures/table8.png" alt="Table8" style="display: block; margin: 0 auto;">
+
+---
+
+**Table 9**: Experiments on the SSVEP dataset without added noise, using different decomposition methods and different backbone networks.
+
+<img src="figures/table9.png" alt="Table9" style="display: block; margin: 0 auto;">
+
+---
+
+**Table 10**: Experimental results for denoising EOG and EMG noise.
+
+<img src="figures/table10.png" alt="Table10" style="display: block; margin: 0 auto;">
+
+
+---
+
+**Figure 3**: Experimental results for different SNR.
+
+<img src="figures/figure3.png" alt="figure3" style="display: block; margin: 0 auto;">
+
 
 
 ## 5.Conclusion
 
-This study presents a hybrid signal-processing and deep-learning–based framework for automatic EEG denoising. The pipeline begins by decomposing EEG recordings into components using classical signal-processing methods, followed by a learning-based selector that identifies task-related components to reconstruct a denoised signal. The selector is guided by a proxy-task model within a collaborative optimization scheme that requires only task-related labels. The framework is algorithm-agnostic, accommodating diverse decomposition techniques and network backbones. It therefore offers a practical solution for automatic EEG denoising without manual intervention or clean reference signals, with potential impact on EEG-based brain–computer interfaces and neuroscience research. Future work includes validation in online settings and across a broader range of EEG paradigms.
+This study presents a task-oriented learning framework for
+automatic EEG denoising that uses task labels without clean
+reference EEG signals. The procedure decomposes the EEG
+into components with BSS methods, applies a learning-based
+selector to assign retention probabilities, and reconstructs a
+denoised signal as a probability-weighted combination. The
+supervision is achieved by a proxy-task model under a collaborative optimization scheme that relies solely on task labels.
+The compatibility of the task-oriented learning framework
+with multiple decomposition strategies and network backbones
+indicates broad applicability. These properties enable practical
+denoising without manual intervention or clean references and
+suggest an impact for EEG-based brain-computer interfaces
+and neuroscience research. Moreover, the task-oriented learning framework may be extended to other bio-signal modalities
+for denoising.
 
 ## 6.Citation
 
-BibTeX (arXiv):
+BibTeX (IEEE TIM):
 
 ```tex
-
+@ARTICLE{11420948,
+  author={Xiang, Tian-Yu and Lei, Zheng and Zhou, Xiao-Hu and Gui, Mei-Jiang and Xie, Xiao-Liang and Liu, Shi-Qi and Ou, Hong-Yun and Huang, Xin-Zheng and Fu, Xin-Yi and Hou, Zeng-Guang},
+  journal={IEEE Transactions on Instrumentation and Measurement}, 
+  title={Task-Oriented Learning for Automatic EEG Denoising}, 
+  year={2026},
+  volume={75},
+  number={},
+  pages={1-15},
+  keywords={Electroencephalography;Noise reduction;Brain modeling;Feature extraction;Training;Optimization;Collaboration;Noise measurement;Autoencoders;Signal processing algorithms;Electroencephalogram (EEG) analysis;signal denoise},
+  doi={10.1109/TIM.2026.3667226}}
 ```
 
