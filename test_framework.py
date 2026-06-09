@@ -39,7 +39,7 @@ def test_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompos
 
     for subject in range(1, 52 + 1):
         for fold in [1,2,3,4,5]:
-            output_dir = f'models/{dataset_name}_{decompose_method}_sigmoid_{baseline_name}_AdamW_True_cosine_grad/fold_{fold}/sub_{subject}/'
+            output_dir = f'models/{dataset_name}_{decompose_method}_sigmoid_{baseline_name}/fold_{fold}/sub_{subject}/'
             print(f'loading fold {fold} subject {subject}')
             # selection and classifier
             f_selection = sigmoid_selector(feat_dim=240)
