@@ -1,13 +1,13 @@
 '''
 location:
-    train_sigmoid_framework.py
+    train_framework.py
 functions:
-    train_sigmoid_framework: Train Ours experiment
+    train_framework: Train Ours experiment
 
 文件位置:
-    train_sigmoid_framework.py
+    train_framework.py
 函数汇总:
-    train_sigmoid_framework: Ours实验训练代码
+    train_framework: Ours实验训练代码
 '''
 import moabb
 import warnings
@@ -21,7 +21,7 @@ from base_dataloader import load_data, get_dataset
 from base_models import EEGNet_model, sigmoid_selector
 from base_classes import Classifier, Component_selection_sigmoid, eval_model_sigmoid, DecaySchedule
 
-def train_sigmoid_framework(baseline_epochs=None, epochs = None, dataset_name=None,decompose_method=None, baseline_name=None):
+def train_framework(baseline_epochs=None, epochs = None, dataset_name=None,decompose_method=None, baseline_name=None):
     '''
     ours实验中的训练代码：
     一、迭代fold及subject
