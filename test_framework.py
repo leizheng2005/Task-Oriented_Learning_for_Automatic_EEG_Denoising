@@ -18,7 +18,7 @@ from base_models import EEGNet_model, sigmoid_selector
 from base_classes import Component_selection_sigmoid, eval_model_sigmoid
 from base_utils import print_results
 
-def test_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompose_method=None, baseline_name=None, SNR_dB=None):
+def test_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompose_method=None, baseline_name=None):
     '''
     ours实验中的测试代码：
     一、初始化结果列表及迭代fold及subject
@@ -75,7 +75,7 @@ def test_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompos
 
     print('==Results-framework=========')
     print(f'datasets: ', dataset_name)
-    print(f'{dataset_name}_{decompose_method}_sigmoid_{baseline_name}_{baseline_epochs}+{epochs} SNR {SNR_dB}')
+    print(f'{dataset_name}_{decompose_method}_sigmoid_{baseline_name}_{baseline_epochs}+{epochs}')
     print("metrics: ACC")
     print_results(ACC, multiple_100=True)
     print("metrics: Precision")
