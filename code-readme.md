@@ -9,10 +9,13 @@
 ## 1.2 data
 eegdenoisenet的原论文的数据，主要用作添加EOG及EMG噪声的。
 
-## 1.3 models
+## 1.3 figures
+markdown中需要的png。
+
+## 1.4 models
 用于保存实验后的模型权重，格式为.h5
 
-## 1.4 results
+## 1.5 results
 用于保存实验后的评价指标，格式为npz
 
 # 2.base
@@ -43,14 +46,14 @@ eegdenoisenet的原论文的数据，主要用作添加EOG及EMG噪声的。
 训练函数代码：
 ## 4.1 train_baseline.py
 用于baseline实验
-## 4.2 train_sigmoid_framework.py
+## 4.2 train_framework.py
 用于Ours-ICA/PCA/SVD实验。
 
 # 5.test
 测试函数代码：
 ## 5.1 test_baseline.py
 用于baseline实验
-## 5.2 test_sigmoid_framework.py
+## 5.2 test_framework.py
 用于Ours-ICA/PCA/SVD实验。
 
 > 雷政 
