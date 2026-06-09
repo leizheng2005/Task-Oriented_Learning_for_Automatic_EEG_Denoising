@@ -1,13 +1,13 @@
 '''
 location:
-    test_sigmoid_framework.py
+    test_framework.py
 functions:
-    test_sigmoid_framework: Test Ours experiment
+    test_framework: Test Ours experiment
 
 文件位置:
-    test_sigmoid_framework.py
+    test_framework.py
 函数汇总:
-    test_sigmoid_framework: Ours实验测试代码
+    test_framework: Ours实验测试代码
 '''
 import os
 import warnings
@@ -18,7 +18,7 @@ from base_models import EEGNet_model, sigmoid_selector
 from base_classes import Component_selection_sigmoid, eval_model_sigmoid
 from base_utils import print_results
 
-def test_sigmoid_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompose_method=None, baseline_name=None, SNR_dB=None):
+def test_framework(baseline_epochs=None, epochs=None, dataset_name=None,decompose_method=None, baseline_name=None, SNR_dB=None):
     '''
     ours实验中的测试代码：
     一、初始化结果列表及迭代fold及subject
