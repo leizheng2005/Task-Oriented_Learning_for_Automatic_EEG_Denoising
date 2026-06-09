@@ -79,16 +79,12 @@ def train_sigmoid_framework(baseline_epochs=None, epochs = None, dataset_name=No
                 print(f"  train epoch {epoch+1}: loss_sel={results['loss_sel']:.4f}, loss_cls={results['loss_cls']:.4f}")
 
                 # val
-                results = eval_model_sigmoid(model, X_val, X_components_val, y_val)
+                results = eval_model_sigmoid(model, X_val, X_components_val, y_val,X_val_clean)
                 acc_recons = results['acc_recons']
-                acc_orig = results['acc_orig']
-                if acc_orig > best_acc:
-                    best_acc = acc_orig
-                    model.save_weights(output_dir + 'val_best_acc.h5')
                 if acc_recons > best_recons_acc:
                     best_recons_acc = acc_recons
                     model.save_weights(output_dir + 'val_best_acc_recons.h5')
-                print(f"  val epoch {epoch+1}: acc_recons={acc_recons:.4f}, acc_orig={acc_orig:.4f}")
+                print(f"  val epoch {epoch+1}: acc_recons={acc_recons:.4f}")
 
                 if (epoch+1) == 50:
                     model.save_weights(output_dir + 'epoch=10.h5')
@@ -99,7 +95,7 @@ def train_sigmoid_framework(baseline_epochs=None, epochs = None, dataset_name=No
                 elif (epoch + 1) == epochs:
                     model.save_weights(output_dir + f'epoch={epochs}.h5')
             # 清理显存，必须要要写，不能注释掉，不然会cuda溢出
-            del X_train, X_val, X_test, X_components_train, X_components_val, X_components_test, y_train, y_val, y_test, train_ds, acc_recons, acc_orig, results
+            del X_train, X_val, X_test, X_components_train, X_components_val, X_components_test, y_train, y_val, y_test, train_ds, acc_recons, results
             gc.collect()
             tf.keras.backend.clear_session()
 

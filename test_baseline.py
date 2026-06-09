@@ -16,7 +16,7 @@ import numpy as np
 from base_dataloader import load_data
 from base_models import EEGNet_model
 from base_classes import Classifier, evaluate_classification_metrics
-from base_utils import print_results, get_mse, get_cc, get_snr, get_rrmse_spectral, get_rrmse_temporal, get_psd
+from base_utils import print_results, get_mse, get_snr
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 def test_baseline(epochs=None, dataset_name=None, decompose_method=None, baseline_name=None, SNR_dB=None):

@@ -26,7 +26,8 @@ from joblib import Parallel, delayed
 import numpy as np
 from tqdm import trange
 import os
-
+import warnings
+warnings.filterwarnings("ignore")
 def process_trial_svd(X_t, components):
     """
     并行处理单个 trial 的 SVD 分解

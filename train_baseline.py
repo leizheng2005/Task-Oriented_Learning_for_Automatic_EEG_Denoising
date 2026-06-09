@@ -69,10 +69,10 @@ def train_baseline(epochs=None, dataset_name=None, decompose_method=None, baseli
                 print(f"  val epoch {epoch+1}: acc={acc:.4f}, best_acc={best_acc:.4f}")
 
                 if (epoch+1) == 50:
-                    model.save_weights(output_dir + 'epoch=10.h5')
+                    model.save_weights(output_dir_clf + 'epoch=50.h5')
                 elif (epoch+1) == 100:
-                    model.save_weights(output_dir + 'epoch=100.h5')
+                    model.save_weights(output_dir_clf + 'epoch=100.h5')
                 elif (epoch+1) == 500:
-                    model.save_weights(output_dir + 'epoch=500.h5')
+                    model.save_weights(output_dir_clf + 'epoch=500.h5')
                 elif (epoch + 1) == epochs:
-                    model.save_weights(output_dir + f'epoch={epochs}.h5')
+                    model.save_weights(output_dir_clf + f'epoch={epochs}.h5')
