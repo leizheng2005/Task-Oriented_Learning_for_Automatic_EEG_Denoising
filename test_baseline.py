@@ -19,7 +19,7 @@ from base_classes import Classifier, evaluate_classification_metrics
 from base_utils import print_results, get_mse, get_snr
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-def test_baseline(epochs=None, dataset_name=None, decompose_method=None, baseline_name=None, SNR_dB=None):
+def test_baseline(epochs=None, dataset_name=None, decompose_method=None, baseline_name=None):
     '''
     baseline实验中的测试代码：
     一、初始化结果列表及迭代fold及subject
