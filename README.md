@@ -1,6 +1,6 @@
 # Task-Oriented Learning for Automatic EEG Denoising
 
-Author: Tian-Yu Xiang†, Zheng Lei†, Xiao-Hu Zhou\*, Mei-Jiang Gui, Xiao-Liang Xie, Shi-Qi Liu, Hong-Yun Ou, Xin-Zheng Huang, Xin-Yi Fu, Zeng-Guang Hou\*
+Authors: Tian-Yu Xiang†, Zheng Lei†, Xiao-Hu Zhou\*, Mei-Jiang Gui, Xiao-Liang Xie, Shi-Qi Liu, Hong-Yun Ou, Xin-Zheng Huang, Xin-Yi Fu, Zeng-Guang Hou\*
 
 Affiliation: Institute of Automation, Chinese Academy of Sciences
 
