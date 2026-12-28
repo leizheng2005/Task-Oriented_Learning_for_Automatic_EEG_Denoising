@@ -67,7 +67,7 @@ def test_baseline(epochs=None, dataset_name=None, decompose_method=None, baselin
             MSE[fold - 1].append(mse)
             SNR[fold - 1].append(snr)
         cache = f'results/{dataset_name}-{decompose_method}/Baseline/sub_{subject}.npz'
-        os.makedirs(f'results/{dataset_name}/-{decompose_method}/Baseline', exist_ok=True)
+        os.makedirs(f'results/{dataset_name}-{decompose_method}/Baseline', exist_ok=True)
         np.savez(cache,fold_1_ACC=ACC[0][subject-1], fold_2_ACC=ACC[1][subject-1], fold_3_ACC=ACC[2][subject-1], fold_4_ACC=ACC[3][subject-1],fold_5_ACC=ACC[4][subject-1],
                  fold_1_MSE=MSE[0][subject-1],fold_2_MSE=MSE[1][subject-1], fold_3_MSE=MSE[2][subject-1], fold_4_MSE=MSE[3][subject-1],fold_5_MSE=MSE[4][subject-1],
                  fold_1_SNR=SNR[0][subject-1],fold_2_SNR=SNR[1][subject-1], fold_3_SNR=SNR[2][subject-1], fold_4_SNR=SNR[3][subject-1],fold_5_SNR=SNR[4][subject-1],)
