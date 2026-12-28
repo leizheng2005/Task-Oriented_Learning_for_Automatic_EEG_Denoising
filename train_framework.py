@@ -86,13 +86,7 @@ def train_framework(baseline_epochs=None, epochs = None, dataset_name=None,decom
                     model.save_weights(output_dir + 'val_best_acc_recons.h5')
                 print(f"  val epoch {epoch+1}: acc_recons={acc_recons:.4f}")
 
-                if (epoch+1) == 50:
-                    model.save_weights(output_dir + 'epoch=50.h5')
-                elif (epoch+1) == 100:
-                    model.save_weights(output_dir + 'epoch=100.h5')
-                elif (epoch+1) == 500:
-                    model.save_weights(output_dir + 'epoch=500.h5')
-                elif (epoch + 1) == epochs:
+                if (epoch + 1) == epochs:
                     model.save_weights(output_dir + f'epoch={epochs}.h5')
             # 清理显存，必须要要写，不能注释掉，不然会cuda溢出
             del X_train, X_val, X_test, X_components_train, X_components_val, X_components_test, y_train, y_val, y_test, train_ds, acc_recons, results
