@@ -11,7 +11,6 @@ functions:
 '''
 import moabb
 import warnings
-import wandb
 import os
 import tensorflow as tf
 from tqdm import trange
