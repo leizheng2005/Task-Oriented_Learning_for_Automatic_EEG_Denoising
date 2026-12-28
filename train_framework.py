@@ -52,7 +52,7 @@ def train_framework(baseline_epochs=None, epochs = None, dataset_name=None,decom
             # creat model and compile
             model = Component_selection_sigmoid(f_selection, Model.f_classifier)
 
-            total_steps = int(epochs * 2)  # epochs = 50 steps = 100*0.6/32=1.875 -> 2
+            total_steps = int(epochs * 2)
             base_lr = 1e-3
 
             lr_schedule_selector = DecaySchedule(base_lr,total_steps)
