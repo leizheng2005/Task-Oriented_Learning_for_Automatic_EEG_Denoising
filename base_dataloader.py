@@ -92,6 +92,7 @@ def load_data(dataset_name, decompose_method, sub, target_fold):
         else:
             raise ValueError('This decomposition method has not been implemented.')
     else:
+        # load datasets:
         paradigm = LeftRightImagery(fmin=0.1, fmax=None, resample=160)
         dataset = Cho2017()
         subjects = [sub]
@@ -100,6 +101,7 @@ def load_data(dataset_name, decompose_method, sub, target_fold):
         y_onehot = get_onehot_y(y)
         print(f'sub {sub} sub_X_data.shape: {X.shape} sub_y_data.shape: {y_onehot.shape}')
 
+        # load noise
         noise_type = 'EOG' # 'EOG' / 'EMG'
 
         file_location = 'data/'
