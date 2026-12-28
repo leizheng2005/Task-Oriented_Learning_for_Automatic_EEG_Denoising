@@ -87,7 +87,7 @@ def train_framework(baseline_epochs=None, epochs = None, dataset_name=None,decom
                 print(f"  val epoch {epoch+1}: acc_recons={acc_recons:.4f}")
 
                 if (epoch+1) == 50:
-                    model.save_weights(output_dir + 'epoch=10.h5')
+                    model.save_weights(output_dir + 'epoch=50.h5')
                 elif (epoch+1) == 100:
                     model.save_weights(output_dir + 'epoch=100.h5')
                 elif (epoch+1) == 500:
