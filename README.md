@@ -6,6 +6,8 @@ Affiliation: Institute of Automation, Chinese Academy of Sciences
 
 E-mail：xiangtianyu2021@ia.ac.cn; xiaohu.zhou@ia.ac.cn; zengguang.hou@ia.ac.cn.
 
+Code-related Questions: If you have any questions regarding the code or its implementation, please contact the following author instead of using the email addresses listed above: leizheng2005@gmail.com
+
 > †  Equally contribution: Tian-Yu Xiang, Zheng Lei. * Corresponding author: Xiao-Hu Zhou, Zeng-Guang Hou.
 >
 > arXiv submission: 2025.09.18
