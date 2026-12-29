@@ -8,11 +8,11 @@ Code-related Questions: If you have any questions regarding the code or its impl
 
 > †  Equally contribution: Tian-Yu Xiang(xiangtianyu2021@ia.ac.cn), Zheng Lei(leizheng2005@gmail.com). * Corresponding author: Xiao-Hu Zhou(xiaohu.zhou@ia.ac.cn), Zeng-Guang Hou(zengguang.hou@ia.ac.cn).
 >
-> arXiv submission: 2025.09.18
+> [arXiv](https://arxiv.org/abs/2509.14665) submission: 2025.09.18
 > 
-> Published by IEEE TIM: 2026.03.04
+> Published by [IEEE TIM](https://ieeexplore.ieee.org/document/11420948): 2026.03.04
 > 
-> [[doi](https://doi.org/10.1109/TIM.2026.3667226)] [[github](https://github.com/leizheng2005/Task-Oriented_Learning_for_Automatic_EEG_Denoising)] [[arXiv](https://arxiv.org/abs/2509.14665)] [[paper](link)]] 
+> [[doi](https://doi.org/10.1109/TIM.2026.3667226)] [[github](https://github.com/leizheng2005/Task-Oriented_Learning_for_Automatic_EEG_Denoising)] [[arXiv](https://arxiv.org/abs/2509.14665)] [[paper](https://ieeexplore.ieee.org/document/11420948)]] 
 
 ---
 README Structure:
